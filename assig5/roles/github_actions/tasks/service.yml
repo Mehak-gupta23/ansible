@@ -1,0 +1,12 @@
+- name: Deploy github runner service
+  template:
+    src: github-runner.service.j2
+    dest: /etc/systemd/system/github-runner.service
+  notify: restart github runner
+
+- name: Enable github runner service
+  systemd:
+    name: github-runner
+    enabled: yes
+    state: started
+    daemon_reload: yes

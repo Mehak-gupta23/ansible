@@ -1,0 +1,7 @@
+---
+# handlers file for roles/github_actions
+- name: restart github runner
+  systemd:
+    name: github-runner
+    daemon_reload: yes
+    state: restarted

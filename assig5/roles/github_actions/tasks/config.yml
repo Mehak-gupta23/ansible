@@ -1,0 +1,8 @@
+- name: Configure GitHub Runner
+  shell: |
+    ./config.sh --url {{ github_repo_url }} \
+    --token {{ github_runner_token }} \
+    --unattended
+  args:
+    chdir: "{{ runner_dir }}"
+  notify: restart github runner

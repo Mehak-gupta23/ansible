@@ -1,0 +1,12 @@
+[Unit]
+Description=GitHub Actions Runner
+After=network.target
+
+[Service]
+ExecStart={{ runner_dir }}/run.sh
+User={{ runner_user }}
+WorkingDirectory={{ runner_dir }}
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

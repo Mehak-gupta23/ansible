@@ -1,0 +1,43 @@
+- name: Install dependencies on Ubuntu
+  apt:
+    name:
+      - curl
+      - tar
+      - git
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+
+- name: Install dependencies on CentOS
+  yum:
+    name:
+      - curl
+      - tar
+      - git
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Create runner user
+  user:
+    name: "{{ runner_user }}"
+    shell: /bin/bash
+    create_home: yes
+
+- name: Create runner directory
+  file:
+    path: "{{ runner_dir }}"
+    state: directory
+    owner: "{{ runner_user }}"
+    group: "{{ runner_user }}"
+    mode: "0755"
+
+- name: Download GitHub Actions Runner
+  get_url:
+    url: "https://github.com/actions/runner/releases/download/v{{ runner_version }}/actions-runner-linux-x64-{{ runner_version }}.tar.gz"
+    dest: "/tmp/actions-runner.tar.gz"
+
+- name: Extract GitHub Runner
+  unarchive:
+    src: "/tmp/actions-runner.tar.gz"
+    dest: "{{ runner_dir }}"
+    remote_src: yes

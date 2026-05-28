@@ -1,0 +1,6 @@
+*.tar.gz
+externals/
+actions-runner-linux-x64-*
+node_modules/
+*.pem
+.credentials*
